@@ -1,3 +1,4 @@
+import { Separator } from '@radix-ui/react-separator'
 import { Button } from '@/components/ui/button'
 import {
   Card,
@@ -7,13 +8,13 @@ import {
   CardTitle,
 } from '@/components/ui/card'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { ConfigDrawer } from '@/components/config-drawer'
 import { Header } from '@/components/layout/header'
 import { Main } from '@/components/layout/main'
+import { PingDisplay } from '@/components/layout/ping-display'
+import { RouterSwitcher } from '@/components/layout/router-switcher'
 import { TopNav } from '@/components/layout/top-nav'
 import { ProfileDropdown } from '@/components/profile-dropdown'
 import { Search } from '@/components/search'
-import { ThemeSwitch } from '@/components/theme-switch'
 import { Analytics } from './components/analytics'
 import { Overview } from './components/overview'
 import { RecentSales } from './components/recent-sales'
@@ -24,28 +25,36 @@ export function Dashboard() {
       {/* ===== Top Heading ===== */}
       <Header>
         <TopNav links={topNav} />
-        <div className='ms-auto flex items-center space-x-4'>
+        <div className='ms-auto flex items-center gap-1.5 sm:gap-3'>
+          <PingDisplay />
+          <RouterSwitcher />
+          <Separator orientation='vertical' className='h-4 sm:h-6' />
           <Search />
-          <ThemeSwitch />
-          <ConfigDrawer />
           <ProfileDropdown />
         </div>
       </Header>
 
       {/* ===== Main ===== */}
       <Main>
-        <div className='mb-2 flex items-center justify-between space-y-2'>
-          <h1 className='text-2xl font-bold tracking-tight'>Dashboard</h1>
-          <div className='flex items-center space-x-2'>
-            <Button>Download</Button>
+        <div className='mb-1.5 flex items-center justify-between sm:mb-2'>
+          <h1 className='text-sm font-bold tracking-tight sm:text-2xl'>
+            Dashboard
+          </h1>
+          <div className='flex items-center gap-2'>
+            <Button
+              size='sm'
+              className='h-7 px-2 text-xs sm:h-9 sm:px-4 sm:text-sm'
+            >
+              Download
+            </Button>
           </div>
         </div>
         <Tabs
           orientation='vertical'
           defaultValue='overview'
-          className='space-y-4'
+          className='space-y-2 sm:space-y-4'
         >
-          <div className='w-full overflow-x-auto pb-2'>
+          <div className='w-full overflow-x-auto pb-1 sm:pb-2'>
             <TabsList>
               <TabsTrigger value='overview'>Overview</TabsTrigger>
               <TabsTrigger value='analytics'>Analytics</TabsTrigger>
@@ -57,11 +66,11 @@ export function Dashboard() {
               </TabsTrigger>
             </TabsList>
           </div>
-          <TabsContent value='overview' className='space-y-4'>
-            <div className='grid gap-4 sm:grid-cols-2 lg:grid-cols-4'>
-              <Card>
+          <TabsContent value='overview' className='space-y-2 sm:space-y-4'>
+            <div className='grid gap-2 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4'>
+              <Card color='blue'>
                 <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-2'>
-                  <CardTitle className='text-sm font-medium'>
+                  <CardTitle className='text-xs font-medium sm:text-sm'>
                     Total Revenue
                   </CardTitle>
                   <svg
@@ -72,21 +81,23 @@ export function Dashboard() {
                     strokeLinecap='round'
                     strokeLinejoin='round'
                     strokeWidth='2'
-                    className='h-4 w-4 text-muted-foreground'
+                    className='h-3 w-3 text-white/70 sm:h-4 sm:w-4'
                   >
                     <path d='M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6' />
                   </svg>
                 </CardHeader>
                 <CardContent>
-                  <div className='text-2xl font-bold'>$45,231.89</div>
-                  <p className='text-xs text-muted-foreground'>
+                  <div className='text-base font-bold sm:text-2xl'>
+                    $45,231.89
+                  </div>
+                  <p className='text-[10px] text-white/70 sm:text-xs'>
                     +20.1% from last month
                   </p>
                 </CardContent>
               </Card>
-              <Card>
+              <Card color='purple'>
                 <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-2'>
-                  <CardTitle className='text-sm font-medium'>
+                  <CardTitle className='text-xs font-medium sm:text-sm'>
                     Subscriptions
                   </CardTitle>
                   <svg
@@ -97,7 +108,7 @@ export function Dashboard() {
                     strokeLinecap='round'
                     strokeLinejoin='round'
                     strokeWidth='2'
-                    className='h-4 w-4 text-muted-foreground'
+                    className='h-3 w-3 text-white/70 sm:h-4 sm:w-4'
                   >
                     <path d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2' />
                     <circle cx='9' cy='7' r='4' />
@@ -105,15 +116,17 @@ export function Dashboard() {
                   </svg>
                 </CardHeader>
                 <CardContent>
-                  <div className='text-2xl font-bold'>+2350</div>
-                  <p className='text-xs text-muted-foreground'>
+                  <div className='text-base font-bold sm:text-2xl'>+2350</div>
+                  <p className='text-[10px] text-white/70 sm:text-xs'>
                     +180.1% from last month
                   </p>
                 </CardContent>
               </Card>
-              <Card>
+              <Card color='green'>
                 <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-2'>
-                  <CardTitle className='text-sm font-medium'>Sales</CardTitle>
+                  <CardTitle className='text-xs font-medium sm:text-sm'>
+                    Sales
+                  </CardTitle>
                   <svg
                     xmlns='http://www.w3.org/2000/svg'
                     viewBox='0 0 24 24'
@@ -122,22 +135,22 @@ export function Dashboard() {
                     strokeLinecap='round'
                     strokeLinejoin='round'
                     strokeWidth='2'
-                    className='h-4 w-4 text-muted-foreground'
+                    className='h-3 w-3 text-white/70 sm:h-4 sm:w-4'
                   >
                     <rect width='20' height='14' x='2' y='5' rx='2' />
                     <path d='M2 10h20' />
                   </svg>
                 </CardHeader>
                 <CardContent>
-                  <div className='text-2xl font-bold'>+12,234</div>
-                  <p className='text-xs text-muted-foreground'>
+                  <div className='text-base font-bold sm:text-2xl'>+12,234</div>
+                  <p className='text-[10px] text-white/70 sm:text-xs'>
                     +19% from last month
                   </p>
                 </CardContent>
               </Card>
-              <Card>
+              <Card color='orange'>
                 <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-2'>
-                  <CardTitle className='text-sm font-medium'>
+                  <CardTitle className='text-xs font-medium sm:text-sm'>
                     Active Now
                   </CardTitle>
                   <svg
@@ -148,20 +161,20 @@ export function Dashboard() {
                     strokeLinecap='round'
                     strokeLinejoin='round'
                     strokeWidth='2'
-                    className='h-4 w-4 text-muted-foreground'
+                    className='h-3 w-3 text-white/70 sm:h-4 sm:w-4'
                   >
                     <path d='M22 12h-4l-3 9L9 3l-3 9H2' />
                   </svg>
                 </CardHeader>
                 <CardContent>
-                  <div className='text-2xl font-bold'>+573</div>
-                  <p className='text-xs text-muted-foreground'>
+                  <div className='text-base font-bold sm:text-2xl'>+573</div>
+                  <p className='text-[10px] text-white/70 sm:text-xs'>
                     +201 since last hour
                   </p>
                 </CardContent>
               </Card>
             </div>
-            <div className='grid grid-cols-1 gap-4 lg:grid-cols-7'>
+            <div className='grid grid-cols-1 gap-2 sm:gap-4 lg:grid-cols-7'>
               <Card className='col-span-1 lg:col-span-4'>
                 <CardHeader>
                   <CardTitle>Overview</CardTitle>

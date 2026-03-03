@@ -11,13 +11,14 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { Separator } from '@/components/ui/separator'
-import { ConfigDrawer } from '@/components/config-drawer'
 import { Header } from '@/components/layout/header'
 import { Main } from '@/components/layout/main'
 import { ProfileDropdown } from '@/components/profile-dropdown'
 import { Search } from '@/components/search'
 import { ThemeSwitch } from '@/components/theme-switch'
 import { apps } from './data/apps'
+import { PingDisplay } from '@/components/layout/ping-display'
+import { RouterSwitcher } from '@/components/layout/router-switcher'
 
 const route = getRouteApi('/_authenticated/apps/')
 
@@ -86,9 +87,10 @@ export function Apps() {
       {/* ===== Top Heading ===== */}
       <Header>
         <Search />
-        <div className='ms-auto flex items-center gap-4'>
+        <div className='ms-auto flex items-center gap-1.5 sm:gap-3'>
+          <PingDisplay />
+          <RouterSwitcher />
           <ThemeSwitch />
-          <ConfigDrawer />
           <ProfileDropdown />
         </div>
       </Header>

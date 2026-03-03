@@ -41,12 +41,12 @@ export function DataTableFacetedFilter<TData, TValue>({
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button variant='outline' size='sm' className='h-8 border-dashed'>
-          <PlusCircledIcon className='size-4' />
+        <Button variant='outline' size='sm' className='h-6 border-dashed sm:h-8'>
+          <PlusCircledIcon className='size-3 sm:size-4' />
           {title}
           {selectedValues?.size > 0 && (
             <>
-              <Separator orientation='vertical' className='mx-2 h-4' />
+              <Separator orientation='vertical' className='mx-1.5 h-3 sm:mx-2 sm:h-4' />
               <Badge
                 variant='secondary'
                 className='rounded-sm px-1 font-normal lg:hidden'

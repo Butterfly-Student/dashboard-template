@@ -1,8 +1,8 @@
 import { createContext, useContext, useEffect, useState, useMemo } from 'react'
 import { getCookie, setCookie, removeCookie } from '@/lib/cookies'
 
-type Theme = 'dark' | 'light' | 'system'
-type ResolvedTheme = Exclude<Theme, 'system'>
+type Theme = 'dark' | 'light' | 'system' | 'aurora'
+type ResolvedTheme = 'dark' | 'light' | 'aurora'
 
 const DEFAULT_THEME = 'system'
 const THEME_COOKIE_NAME = 'vite-ui-theme'
@@ -57,7 +57,7 @@ export function ThemeProvider({
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
 
     const applyTheme = (currentResolvedTheme: ResolvedTheme) => {
-      root.classList.remove('light', 'dark') // Remove existing theme classes
+      root.classList.remove('light', 'dark', 'aurora') // Remove existing theme classes
       root.classList.add(currentResolvedTheme) // Add the new theme class
     }
 

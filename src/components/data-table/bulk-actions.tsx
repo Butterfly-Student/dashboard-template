@@ -143,17 +143,17 @@ export function DataTableBulkActions<TData>({
         tabIndex={-1}
         onKeyDown={handleKeyDown}
         className={cn(
-          'fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-xl',
+          'fixed bottom-16 left-1/2 z-50 -translate-x-1/2 rounded-xl md:bottom-6',
           'transition-all delay-100 duration-300 ease-out hover:scale-105',
           'focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none'
         )}
       >
         <div
           className={cn(
-            'p-2 shadow-xl',
+            'p-1.5 shadow-xl sm:p-2',
             'rounded-xl border',
             'bg-background/95 backdrop-blur-lg supports-backdrop-filter:bg-background/60',
-            'flex items-center gap-x-2'
+            'flex items-center gap-x-1.5 sm:gap-x-2'
           )}
         >
           <Tooltip>
@@ -162,7 +162,7 @@ export function DataTableBulkActions<TData>({
                 variant='outline'
                 size='icon'
                 onClick={handleClearSelection}
-                className='size-6 rounded-full'
+                className='size-5 rounded-full sm:size-6'
                 aria-label='Clear selection'
                 title='Clear selection (Escape)'
               >
@@ -176,18 +176,18 @@ export function DataTableBulkActions<TData>({
           </Tooltip>
 
           <Separator
-            className='h-5'
+            className='h-4 sm:h-5'
             orientation='vertical'
             aria-hidden='true'
           />
 
           <div
-            className='flex items-center gap-x-1 text-sm'
+            className='flex items-center gap-x-1 text-xs sm:text-sm'
             id='bulk-actions-description'
           >
             <Badge
               variant='default'
-              className='min-w-8 rounded-lg'
+              className='min-w-6 rounded-lg sm:min-w-8'
               aria-label={`${selectedCount} selected`}
             >
               {selectedCount}
@@ -200,7 +200,7 @@ export function DataTableBulkActions<TData>({
           </div>
 
           <Separator
-            className='h-5'
+            className='h-4 sm:h-5'
             orientation='vertical'
             aria-hidden='true'
           />

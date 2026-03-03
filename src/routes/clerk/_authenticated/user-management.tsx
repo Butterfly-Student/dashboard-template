@@ -50,7 +50,7 @@ function UserManagement() {
         <UsersProvider>
           <Header fixed>
             <Search />
-            <div className='ms-auto flex items-center space-x-4'>
+            <div className='ms-auto flex items-center gap-1.5 sm:gap-3'>
               <ThemeSwitch />
               <UserButton />
             </div>

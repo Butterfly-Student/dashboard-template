@@ -20,7 +20,7 @@ import {
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 
 const appearanceFormSchema = z.object({
-  theme: z.enum(['light', 'dark']),
+  theme: z.enum(['light', 'dark', 'aurora']),
   font: z.enum(fonts),
 })
 
@@ -32,7 +32,7 @@ export function AppearanceForm() {
 
   // This can come from your database or API.
   const defaultValues: Partial<AppearanceFormValues> = {
-    theme: theme as 'light' | 'dark',
+    theme: theme as 'light' | 'dark' | 'aurora',
     font,
   }
 
@@ -96,26 +96,27 @@ export function AppearanceForm() {
               <RadioGroup
                 onValueChange={field.onChange}
                 defaultValue={field.value}
-                className='grid max-w-md grid-cols-2 gap-8 pt-2'
+                className='grid max-w-lg grid-cols-3 gap-4 pt-2'
               >
+                {/* Light */}
                 <FormItem>
                   <FormLabel className='[&:has([data-state=checked])>div]:border-primary'>
                     <FormControl>
                       <RadioGroupItem value='light' className='sr-only' />
                     </FormControl>
                     <div className='items-center rounded-md border-2 border-muted p-1 hover:border-accent'>
-                      <div className='space-y-2 rounded-sm bg-[#ecedef] p-2'>
+                      <div className='space-y-2 rounded-sm bg-[#e8eef7] p-2'>
                         <div className='space-y-2 rounded-md bg-white p-2 shadow-xs'>
-                          <div className='h-2 w-[80px] rounded-lg bg-[#ecedef]' />
-                          <div className='h-2 w-[100px] rounded-lg bg-[#ecedef]' />
+                          <div className='h-1.5 w-[60px] rounded-lg bg-[#3b6fd4]' />
+                          <div className='h-1.5 w-[80px] rounded-lg bg-[#c8d8f0]' />
                         </div>
                         <div className='flex items-center space-x-2 rounded-md bg-white p-2 shadow-xs'>
-                          <div className='h-4 w-4 rounded-full bg-[#ecedef]' />
-                          <div className='h-2 w-[100px] rounded-lg bg-[#ecedef]' />
+                          <div className='h-3 w-3 rounded-full bg-[#3b6fd4]' />
+                          <div className='h-1.5 w-[80px] rounded-lg bg-[#c8d8f0]' />
                         </div>
                         <div className='flex items-center space-x-2 rounded-md bg-white p-2 shadow-xs'>
-                          <div className='h-4 w-4 rounded-full bg-[#ecedef]' />
-                          <div className='h-2 w-[100px] rounded-lg bg-[#ecedef]' />
+                          <div className='h-3 w-3 rounded-full bg-[#3b6fd4]' />
+                          <div className='h-1.5 w-[80px] rounded-lg bg-[#c8d8f0]' />
                         </div>
                       </div>
                     </div>
@@ -124,29 +125,59 @@ export function AppearanceForm() {
                     </span>
                   </FormLabel>
                 </FormItem>
+
+                {/* Dark */}
                 <FormItem>
                   <FormLabel className='[&:has([data-state=checked])>div]:border-primary'>
                     <FormControl>
                       <RadioGroupItem value='dark' className='sr-only' />
                     </FormControl>
                     <div className='items-center rounded-md border-2 border-muted bg-popover p-1 hover:bg-accent hover:text-accent-foreground'>
-                      <div className='space-y-2 rounded-sm bg-slate-950 p-2'>
-                        <div className='space-y-2 rounded-md bg-slate-800 p-2 shadow-xs'>
-                          <div className='h-2 w-[80px] rounded-lg bg-slate-400' />
-                          <div className='h-2 w-[100px] rounded-lg bg-slate-400' />
+                      <div className='space-y-2 rounded-sm bg-[#0d1117] p-2'>
+                        <div className='space-y-2 rounded-md bg-[#1c2333] p-2 shadow-xs'>
+                          <div className='h-1.5 w-[60px] rounded-lg bg-[#4d8ef5]' />
+                          <div className='h-1.5 w-[80px] rounded-lg bg-[#2a3a55]' />
                         </div>
-                        <div className='flex items-center space-x-2 rounded-md bg-slate-800 p-2 shadow-xs'>
-                          <div className='h-4 w-4 rounded-full bg-slate-400' />
-                          <div className='h-2 w-[100px] rounded-lg bg-slate-400' />
+                        <div className='flex items-center space-x-2 rounded-md bg-[#1c2333] p-2 shadow-xs'>
+                          <div className='h-3 w-3 rounded-full bg-[#4d8ef5]' />
+                          <div className='h-1.5 w-[80px] rounded-lg bg-[#2a3a55]' />
                         </div>
-                        <div className='flex items-center space-x-2 rounded-md bg-slate-800 p-2 shadow-xs'>
-                          <div className='h-4 w-4 rounded-full bg-slate-400' />
-                          <div className='h-2 w-[100px] rounded-lg bg-slate-400' />
+                        <div className='flex items-center space-x-2 rounded-md bg-[#1c2333] p-2 shadow-xs'>
+                          <div className='h-3 w-3 rounded-full bg-[#4d8ef5]' />
+                          <div className='h-1.5 w-[80px] rounded-lg bg-[#2a3a55]' />
                         </div>
                       </div>
                     </div>
                     <span className='block w-full p-2 text-center font-normal'>
                       Dark
+                    </span>
+                  </FormLabel>
+                </FormItem>
+
+                {/* Aurora */}
+                <FormItem>
+                  <FormLabel className='[&:has([data-state=checked])>div]:border-primary'>
+                    <FormControl>
+                      <RadioGroupItem value='aurora' className='sr-only' />
+                    </FormControl>
+                    <div className='items-center rounded-md border-2 border-muted p-1 hover:border-accent'>
+                      <div className='space-y-2 rounded-sm bg-[#ede8fb] p-2'>
+                        <div className='space-y-2 rounded-md bg-white p-2 shadow-xs'>
+                          <div className='h-1.5 w-[60px] rounded-lg bg-[#7c3aed]' />
+                          <div className='h-1.5 w-[80px] rounded-lg bg-[#ddd6fe]' />
+                        </div>
+                        <div className='flex items-center space-x-2 rounded-md bg-white p-2 shadow-xs'>
+                          <div className='h-3 w-3 rounded-full bg-[#0891b2]' />
+                          <div className='h-1.5 w-[80px] rounded-lg bg-[#cffafe]' />
+                        </div>
+                        <div className='flex items-center space-x-2 rounded-md bg-white p-2 shadow-xs'>
+                          <div className='h-3 w-3 rounded-full bg-[#ec4899]' />
+                          <div className='h-1.5 w-[80px] rounded-lg bg-[#fce7f3]' />
+                        </div>
+                      </div>
+                    </div>
+                    <span className='block w-full p-2 text-center font-normal'>
+                      Aurora
                     </span>
                   </FormLabel>
                 </FormItem>
